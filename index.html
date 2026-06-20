@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif - Gunung Berapi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Three.js OrbitControls -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0b0c10;
+        }
+        .heading-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111216;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e65100;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff6d00;
+        }
+        /* Glowing effects */
+        .glow-orange {
+            box-shadow: 0 0 15px rgba(230, 81, 0, 0.4);
+        }
+        .glow-text-orange {
+            text-shadow: 0 0 10px rgba(255, 109, 0, 0.6);
+        }
+    </style>
+</head>
+<body class="text-gray-100 min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- HEADER / IDENTITAS PENYUSUN -->
+    <header class="bg-gradient-to-r from-red-950 via-neutral-900 to-amber-950 border-b border-red-900/40 p-4 shadow-xl">
+        <div class="max-w-[1600px] mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-gradient-to-br from-amber-500 to-red-600 p-2.5 rounded-xl shadow-lg shadow-red-600/20">
+                    <i class="fa-solid fa-mountain-sun text-2xl text-white animate-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="heading-font text-xl md:text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+                        VULKANOLOGI INTERAKTIF <span class="text-xs bg-red-600 text-white px-2 py-0.5 rounded-full uppercase font-mono tracking-widest">KLS XI SMA Fase E</span>
+                    </h1>
+                    <p class="text-xs text-amber-400 font-medium">Materi Pembelajaran Dinamika Litosfer: Gunung Berapi</p>
+                </div>
+            </div>
+            <!-- Identitas Guru -->
+            <div class="bg-black/40 border border-neutral-800 rounded-xl px-4 py-2 text-right self-stretch md:self-auto flex items-center justify-between md:justify-end gap-4">
+                <div class="text-left md:text-right">
+                    <p class="text-xs text-neutral-400">Penyusun Materi:</p>
+                    <p class="text-sm font-semibold text-amber-500">Yuliana Andriani, S.Pd</p>
+                    <p class="text-[10px] text-neutral-400">SMAN RAGUNAN</p>
+                </div>
+                <div class="h-8 w-8 rounded-full bg-gradient-to-tr from-amber-600 to-orange-400 flex items-center justify-center text-white font-bold text-xs shadow-md">
+                    YA
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN APP CONTAINER (16:9 Aspect Ratio Container on large screens) -->
+    <main class="flex-grow w-full max-w-[1600px] mx-auto p-4 flex flex-col lg:grid lg:grid-cols-12 gap-5 h-auto lg:h-[calc(100vh-140px)]">
+        
+        <!-- SEBELAH KIRI (KONTEN UTAMA & NAVIGASI) - 6 Kolom -->
+        <section class="lg:col-span-6 bg-[#111216] border border-neutral-800 rounded-2xl flex flex-col shadow-2xl overflow-hidden h-[600px] lg:h-full">
+            <!-- Navigasi Menu Kiri -->
+            <div class="grid grid-cols-3 border-b border-neutral-800 bg-black/40">
+                <button onclick="switchTab('tujuan')" id="tab-tujuan" class="py-3.5 text-center text-sm font-bold border-b-2 border-orange-500 bg-orange-950/20 text-orange-500 transition-all duration-300 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-bullseye"></i> Tujuan Pembelajaran
+                </button>
+                <button onclick="switchTab('materi')" id="tab-materi" class="py-3.5 text-center text-sm font-bold border-b-2 border-transparent text-neutral-400 hover:text-orange-400 transition-all duration-300 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-book-open"></i> Uraian Materi
+                </button>
+                <button onclick="switchTab('evaluasi')" id="tab-evaluasi" class="py-3.5 text-center text-sm font-bold border-b-2 border-transparent text-neutral-400 hover:text-orange-400 transition-all duration-300 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-clipboard-question"></i> Evaluasi (10 Soal)
+                </button>
+            </div>
+
+            <!-- Area Isi Konten (Scrollable) -->
+            <div class="p-6 flex-grow overflow-y-auto">
+                
+                <!-- TAB 1: TUJUAN PEMBELAJARAN -->
+                <div id="content-tujuan" class="space-y-6">
+                    <div class="bg-gradient-to-br from-amber-950/40 to-transparent p-5 rounded-xl border border-amber-900/30">
+                        <h2 class="heading-font text-lg font-bold text-amber-500 mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-circle-info"></i> Kompetensi Dasar & CP
+                        </h2>
+                        <p class="text-sm text-neutral-300 leading-relaxed">
+                            Peserta didik mampu menganalisis karakteristik lapisan bumi, dinamika litosfer, dan pengaruhnya terhadap kehidupan, khususnya terkait proses vulkanisme dan mitigasi bencana gunung berapi pada <strong>Fase E/F Kelas XI SMA</strong>.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <h3 class="heading-font text-md font-bold text-neutral-200">Setelah mempelajari modul interaktif ini, Anda diharapkan mampu:</h3>
+                        
+                        <div class="grid gap-3">
+                            <div class="flex items-start gap-3 bg-neutral-900/60 p-4 rounded-lg border border-neutral-800">
+                                <span class="bg-orange-500/10 text-orange-500 px-2.5 py-1 rounded text-xs font-bold font-mono">TP 1</span>
+                                <p class="text-xs text-neutral-300 mt-0.5">Menjelaskan proses terbentuknya gunung api berdasarkan pergerakan lempeng tektonik (konvergen & hotspot).</p>
+                            </div>
+                            <div class="flex items-start gap-3 bg-neutral-900/60 p-4 rounded-lg border border-neutral-800">
+                                <span class="bg-orange-500/10 text-orange-500 px-2.5 py-1 rounded text-xs font-bold font-mono">TP 2</span>
+                                <p class="text-xs text-neutral-300 mt-0.5">Mengidentifikasi berbagai bentuk gunung api (Strato, Maar, Perisai) serta jenis material erupsi yang dikeluarkannya.</p>
+                            </div>
+                            <div class="flex items-start gap-3 bg-neutral-900/60 p-4 rounded-lg border border-neutral-800">
+                                <span class="bg-orange-500/10 text-orange-500 px-2.5 py-1 rounded text-xs font-bold font-mono">TP 3</span>
+                                <p class="text-xs text-neutral-300 mt-0.5">Menganalisis tingkat bahaya tipe letusan (viskositas magma) dan memetakan langkah mitigasi bencana vulkanik.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Petunjuk Belajar -->
+                    <div class="bg-neutral-950 p-4 rounded-xl border border-neutral-800 text-xs text-neutral-400 space-y-2">
+                        <p class="font-bold text-neutral-200 flex items-center gap-1.5"><i class="fa-solid fa-graduation-cap text-orange-500"></i> Petunjuk Penggunaan Media:</p>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li>Gunakan panel kanan untuk melihat simulasi visual 3D Gunung Berapi secara langsung.</li>
+                            <li>Putar, perbesar, dan ubah parameter kawah di sebelah kanan saat membaca materi di sebelah kiri.</li>
+                            <li>Gunakan sub-tab materi di menu berikutnya untuk penjelasan mendalam.</li>
+                            <li>Selesaikan 10 soal evaluasi untuk menguji pengetahuan Anda.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- TAB 2: URAIAN MATERI -->
+                <div id="content-materi" class="hidden space-y-6">
+                    <!-- Navigasi Sub-Materi -->
+                    <div class="flex flex-wrap gap-2 border-b border-neutral-800 pb-3">
+                        <button onclick="switchMateri(1)" id="materi-btn-1" class="text-xs px-3 py-1.5 rounded-lg bg-orange-600 text-white font-semibold">1. Mekanisme Vulkanisme</button>
+                        <button onclick="switchMateri(2)" id="materi-btn-2" class="text-xs px-3 py-1.5 rounded-lg bg-neutral-900 text-neutral-400 hover:bg-neutral-800 hover:text-white">2. Klasifikasi Bentuk</button>
+                        <button onclick="switchMateri(3)" id="materi-btn-3" class="text-xs px-3 py-1.5 rounded-lg bg-neutral-900 text-neutral-400 hover:bg-neutral-800 hover:text-white">3. Tipe Erupsi</button>
+                        <button onclick="switchMateri(4)" id="materi-btn-4" class="text-xs px-3 py-1.5 rounded-lg bg-neutral-900 text-neutral-400 hover:bg-neutral-800 hover:text-white">4. Dampak & Mitigasi</button>
+                    </div>
+
+                    <!-- Isi Sub-Materi 1 -->
+                    <div id="materi-content-1" class="space-y-4">
+                        <h3 class="heading-font text-md font-bold text-orange-500">Bagaimana Gunung Berapi Terbentuk?</h3>
+                        <p class="text-xs text-neutral-300 leading-relaxed">
+                            Gunung berapi terbentuk akibat adanya celah pada kerak bumi yang memungkinkan magma cair panas, gas, dan abu keluar dari dalam bumi menuju ke permukaan. Kejadian ini sangat erat kaitannya dengan pergerakan lempeng tektonik dunia:
+                        </p>
+                        <div class="space-y-3">
+                            <div class="p-3 bg-neutral-950 rounded-lg border border-neutral-800">
+                                <h4 class="text-xs font-bold text-amber-400 mb-1">1. Zona Subduksi (Konvergen)</h4>
+                                <p class="text-[11px] text-neutral-400">Pertemuan lempeng samudera dan benua, di mana lempeng samudera menyusup ke bawah lempeng benua dan mencair menjadi magma baru karena panas bumi ekstrem. Jalur ini membentuk jalur Ring of Fire di Indonesia.</p>
+                            </div>
+                            <div class="p-3 bg-neutral-950 rounded-lg border border-neutral-800">
+                                <h4 class="text-xs font-bold text-amber-400 mb-1">2. Zona Divergensi</h4>
+                                <p class="text-[11px] text-neutral-400">Lempeng-lempeng tektonik bergerak saling menjauh, menciptakan celah langsung bagi magma dari mantel atas untuk naik dan membentuk kerak samudera baru (seperti di Pematang Tengah Atlantik).</p>
+                            </div>
+                            <div class="p-3 bg-neutral-950 rounded-lg border border-neutral-800">
+                                <h4 class="text-xs font-bold text-amber-400 mb-1">3. Hotspot (Titik Panas)</h4>
+                                <p class="text-[11px] text-neutral-400">Kolom magma stasioner yang menembus langsung ke atas kerak benua/samudra di luar batas lempeng, contohnya pembentukan Kepulauan Hawaii.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Isi Sub-Materi 2 -->
+                    <div id="materi-content-2" class="hidden space-y-4">
+                        <h3 class="heading-font text-md font-bold text-orange-500">Klasifikasi Bentuk Fisik Gunung Berapi</h3>
+                        <p class="text-xs text-neutral-300 leading-relaxed">
+                            Berdasarkan sifat magma dan kekuatan letusan yang menyusunnya selama ribuan tahun, gunung api dikelompokkan menjadi tiga tipe utama:
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div class="bg-neutral-950 p-3 rounded-lg border border-neutral-800 text-center">
+                                <div class="w-12 h-12 bg-orange-600/10 border border-orange-500/20 rounded-full flex items-center justify-center mx-auto mb-2 text-orange-500">
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+                                </div>
+                                <h4 class="text-xs font-bold text-neutral-200">Stratovolcano</h4>
+                                <p class="text-[10px] text-neutral-400 mt-1">Berbentuk kerucut simetris berlapis. Terbentuk dari perselingan aliran lava kental dan piroklastika. Tipe paling umum di Indonesia.</p>
+                            </div>
+                            <div class="bg-neutral-950 p-3 rounded-lg border border-neutral-800 text-center">
+                                <div class="w-12 h-12 bg-amber-600/10 border border-amber-500/20 rounded-full flex items-center justify-center mx-auto mb-2 text-amber-500">
+                                    <i class="fa-solid fa-circle"></i>
+                                </div>
+                                <h4 class="text-xs font-bold text-neutral-200">Maar (Danau Kawah)</h4>
+                                <p class="text-[10px] text-neutral-400 mt-1">Terbentuk dari letusan eksplosif freatik yang kuat sekali, meninggalkan kawah berbentuk mangkuk besar yang sering kali terisi air hujan.</p>
+                            </div>
+                            <div class="bg-neutral-950 p-3 rounded-lg border border-neutral-800 text-center">
+                                <div class="w-12 h-12 bg-red-600/10 border border-red-500/20 rounded-full flex items-center justify-center mx-auto mb-2 text-red-500">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <h4 class="text-xs font-bold text-neutral-200">Perisai (Shield)</h4>
+                                <p class="text-[10px] text-neutral-400 mt-1">Lereng sangat landai dan melebar. Terbentuk dari lava basaltik cair yang mengalir tenang tanpa letusan eksplosif (Efusif).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Isi Sub-Materi 3 -->
+                    <div id="materi-content-3" class="hidden space-y-4">
+                        <h3 class="heading-font text-md font-bold text-orange-500">Tipe Letusan & Viskositas Magma</h3>
+                        <p class="text-xs text-neutral-300 leading-relaxed">
+                            Kekuatan letusan gunung api sangat dipengaruhi oleh **viskositas (kekentalan) magma** dan **kandungan gas** didalamnya. Semakin kental magma, letusan cenderung semakin eksplosif.
+                        </p>
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center bg-neutral-950 p-3 rounded-lg border border-neutral-800 text-xs">
+                                <span class="font-bold text-green-400">Tipe Hawaii / Stromboli</span>
+                                <span class="text-neutral-400">Magma Cair (Viskositas Rendah), Gas Sedikit, Letusan Efusif tenang.</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-neutral-950 p-3 rounded-lg border border-neutral-800 text-xs">
+                                <span class="font-bold text-yellow-400">Tipe Vulkano</span>
+                                <span class="text-neutral-400">Magma Sedang-Kental, Gas Cukup Tinggi, Letusan bom vulkanik & abu.</span>
+                            </div>
+                            <div class="flex justify-between items-center bg-neutral-950 p-3 rounded-lg border border-neutral-800 text-xs">
+                                <span class="font-bold text-red-500">Tipe Plinian / Merapi</span>
+                                <span class="text-neutral-400">Magma Sangat Kental (Silika Tinggi), Gas Ekstrem, Guguran awan panas dahsyat.</span>
+                            </div>
+                        </div>
+                        <div class="bg-amber-950/20 p-3 rounded border border-amber-900/30 text-[11px] text-amber-400">
+                            <strong>Interaksi Model 3D:</strong> Anda dapat mensimulasikan viskositas lava dan tingkat letusan menggunakan penggeser (sliders) di panel sebelah kanan untuk melihat perbedaan viskositas pada letusan gunung berapi!
+                        </div>
+                    </div>
+
+                    <!-- Isi Sub-Materi 4 -->
+                    <div id="materi-content-4" class="hidden space-y-4">
+                        <h3 class="heading-font text-md font-bold text-orange-500">Mitigasi Bencana & Tingkat Aktivitas</h3>
+                        <p class="text-xs text-neutral-300 leading-relaxed">
+                            Badan Geologi Indonesia membagi tingkat aktivitas gunung berapi menjadi 4 level penting:
+                        </p>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <div class="p-2.5 rounded bg-green-950/40 border border-green-800/40">
+                                <span class="font-bold text-green-400 block">🟢 Level I - Normal</span>
+                                <p class="text-[10px] text-neutral-400">Tidak ada gejala aktivitas tekanan magma berbahaya.</p>
+                            </div>
+                            <div class="p-2.5 rounded bg-yellow-950/40 border border-yellow-800/40">
+                                <span class="font-bold text-yellow-400 block">🟡 Level II - Waspada</span>
+                                <p class="text-[10px] text-neutral-400">Mulai tampak aktivitas seismik di atas batas normal.</p>
+                            </div>
+                            <div class="p-2.5 rounded bg-orange-950/40 border border-orange-800/40">
+                                <span class="font-bold text-orange-400 block">🟠 Level III - Siaga</span>
+                                <p class="text-[10px] text-neutral-400">Peningkatan nyata, letusan diperkirakan terjadi dalam waktu dekat.</p>
+                            </div>
+                            <div class="p-2.5 rounded bg-red-950/40 border border-red-800/40">
+                                <span class="font-bold text-red-400 block">🔴 Level IV - Awas</span>
+                                <p class="text-[10px] text-neutral-400">Letusan utama segera/sedang terjadi, daerah rawan wajib dikosongkan.</p>
+                            </div>
+                        </div>
+                        <div class="p-3 bg-neutral-950 rounded-lg border border-neutral-800 text-[11px] text-neutral-400">
+                            <strong class="text-neutral-200">Mitigasi Sebelum Erupsi:</strong> Selalu perhatikan Peta KRB (Kawasan Rawan Bencana), siapkan tas siaga bencana, dan patuhi arahan evakuasi dari PVMBG/BMKG demi keselamatan jiwa.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: EVALUASI (10 SOAL INTERAKTIF) -->
+                <div id="content-evaluasi" class="hidden space-y-4">
+                    <!-- Lembar Mulai Evaluasi -->
+                    <div id="evaluasi-start" class="text-center py-6 space-y-4">
+                        <div class="w-16 h-16 bg-red-600/10 border border-red-500/20 rounded-full flex items-center justify-center mx-auto text-red-500 text-3xl">
+                            <i class="fa-solid fa-file-signature"></i>
+                        </div>
+                        <h3 class="heading-font text-lg font-bold text-neutral-200">Uji Kompetensi: Vulkanisme</h3>
+                        <p class="text-xs text-neutral-400 max-w-sm mx-auto">
+                            Uji pemahaman Anda tentang konsep gunung api, mitigasi, dan proses vulkanisme dengan 10 soal pilihan ganda berikut.
+                        </p>
+                        <div class="max-w-xs mx-auto">
+                            <input type="text" id="student-name" placeholder="Masukkan Nama Lengkap Anda" class="w-full bg-neutral-900 border border-neutral-800 rounded-lg px-4 py-2 text-sm text-white text-center focus:outline-none focus:border-orange-500 mb-3" />
+                            <button onclick="startQuiz()" class="w-full bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-500 hover:to-red-500 text-white font-bold text-sm px-6 py-2.5 rounded-lg shadow-lg shadow-red-600/20 transition-all duration-300">
+                                Mulai Tes Sekarang
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kontainer Quiz Aktif -->
+                    <div id="evaluasi-quiz" class="hidden space-y-4">
+                        <div class="flex justify-between items-center border-b border-neutral-800 pb-2">
+                            <span class="text-xs text-neutral-400">Nama Siswa: <strong class="text-amber-400" id="display-name">Siswa</strong></span>
+                            <span class="text-xs bg-neutral-900 border border-neutral-800 px-2.5 py-1 rounded text-orange-500 font-mono font-bold" id="quiz-progress">Soal 1 / 10</span>
+                        </div>
+
+                        <!-- Bar Progress -->
+                        <div class="w-full bg-neutral-900 h-2 rounded-full overflow-hidden">
+                            <div id="quiz-progress-bar" class="bg-gradient-to-r from-orange-500 to-red-600 h-full w-[10%] transition-all duration-300"></div>
+                        </div>
+
+                        <!-- Pertanyaan -->
+                        <div class="p-4 bg-neutral-950 rounded-xl border border-neutral-800 min-h-[80px]">
+                            <p class="text-sm font-semibold text-neutral-200 leading-relaxed" id="quiz-question">Pertanyaan Soal</p>
+                        </div>
+
+                        <!-- Opsi Jawaban (A-E) -->
+                        <div class="space-y-2" id="quiz-options">
+                            <!-- JS akan merender opsi di sini -->
+                        </div>
+
+                        <!-- Panel Navigasi Soal -->
+                        <div class="flex justify-between items-center pt-3 border-t border-neutral-800">
+                            <button id="quiz-btn-prev" onclick="prevQuestion()" class="text-xs px-3.5 py-2 bg-neutral-900 border border-neutral-800 rounded-lg hover:bg-neutral-800 text-neutral-300 font-bold transition-all flex items-center gap-1">
+                                <i class="fa-solid fa-chevron-left"></i> Sebelumnya
+                            </button>
+                            <span class="text-xs text-neutral-500" id="quiz-hint-msg">Pilihlah salah satu jawaban di atas</span>
+                            <button id="quiz-btn-next" onclick="nextQuestion()" class="text-xs px-3.5 py-2 bg-orange-600 rounded-lg hover:bg-orange-500 text-white font-bold transition-all flex items-center gap-1">
+                                Selanjutnya <i class="fa-solid fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Lembar Hasil & Sertifikat Kelulusan -->
+                    <div id="evaluasi-result" class="hidden text-center py-4 space-y-4">
+                        <div class="w-20 h-20 rounded-full mx-auto flex items-center justify-center border-4" id="result-badge-border">
+                            <i class="text-3xl" id="result-icon"></i>
+                        </div>
+                        <div>
+                            <h3 class="heading-font text-lg font-bold text-neutral-200" id="result-title">Hasil Penilaian</h3>
+                            <p class="text-xs text-neutral-400" id="result-subtitle">Skor Anda berhasil terekam dalam sistem</p>
+                        </div>
+
+                        <!-- Tampilan Nilai -->
+                        <div class="bg-neutral-950 p-5 rounded-xl border border-neutral-800 max-w-sm mx-auto space-y-2">
+                            <div class="text-4xl font-extrabold font-mono text-orange-500" id="result-score">0 / 100</div>
+                            <p class="text-xs text-neutral-400" id="result-summary">Selesaikan dengan baik untuk mendapatkan nilai maksimal.</p>
+                            <div class="grid grid-cols-2 gap-2 pt-2 text-[10px]">
+                                <div class="bg-neutral-900 p-2 rounded">
+                                    <span class="text-green-500 font-bold">Benar</span>: <span id="result-correct">0</span>
+                                </div>
+                                <div class="bg-neutral-900 p-2 rounded">
+                                    <span class="text-red-500 font-bold">Salah</span>: <span id="result-wrong">0</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sertifikat Sederhana -->
+                        <div id="certificate-box" class="bg-gradient-to-r from-neutral-950 to-neutral-900 border border-amber-950 rounded-xl p-4 max-w-md mx-auto text-left relative overflow-hidden hidden">
+                            <div class="absolute -right-8 -bottom-8 w-24 h-24 rounded-full bg-amber-500/5 border border-amber-500/10"></div>
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="text-[9px] font-mono tracking-widest text-amber-500 font-bold uppercase">Sertifikat Kelulusan</span>
+                                <span class="text-[8px] text-neutral-500 font-mono">ID: VULK-SMANRAGUNAN</span>
+                            </div>
+                            <h4 class="text-sm font-bold text-neutral-100" id="cert-student-name">NAMA SISWA</h4>
+                            <p class="text-[10px] text-neutral-400 mt-1">
+                                Dinyatakan <strong class="text-green-400">LULUS</strong> dalam pengujian modul interaktif Geografi (Materi Gunung Berapi) Kelas XI SMA dengan skor mengesankan.
+                            </p>
+                            <div class="flex justify-between items-center mt-3 pt-2 border-t border-neutral-800">
+                                <div>
+                                    <p class="text-[8px] text-neutral-500">Guru Geografi:</p>
+                                    <p class="text-[10px] font-bold text-amber-500">Yuliana Andriani, S.Pd</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-[8px] text-neutral-500">Institusi:</p>
+                                    <p class="text-[9px] font-bold text-neutral-300">SMAN RAGUNAN</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="restartQuiz()" class="text-xs px-4 py-2 bg-neutral-900 border border-neutral-800 rounded-lg hover:bg-neutral-800 text-neutral-300 font-bold transition-all">
+                            <i class="fa-solid fa-rotate-left"></i> Coba Tes Lagi
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SEBELAH KANAN (SIMULATOR GUNUNG BERAPI 3D & ASSEMBLR INTERAKTIF) - 6 Kolom -->
+        <section class="lg:col-span-6 bg-[#111216] border border-neutral-800 rounded-2xl flex flex-col shadow-2xl overflow-hidden h-[600px] lg:h-full">
+            <!-- Header Fitur Visual Kanan -->
+            <div class="flex items-center justify-between px-4 py-2 bg-black/40 border-b border-neutral-800">
+                <div class="flex items-center gap-2">
+                    <span class="h-2.5 w-2.5 rounded-full bg-red-500 animate-pulse"></span>
+                    <span class="text-xs font-bold text-neutral-300 tracking-wider uppercase">Visualisasi Interaktif</span>
+                </div>
+                <!-- Toggle Menu 3D / Assemblr -->
+                <div class="flex bg-neutral-950 p-1 rounded-lg border border-neutral-800">
+                    <button onclick="switchVisual('three')" id="btn-three" class="text-[11px] font-bold px-3 py-1 rounded bg-orange-600 text-white transition-all">
+                        Simulasi 3D Interaktif
+                    </button>
+                    <button onclick="switchVisual('assemblr')" id="btn-assemblr" class="text-[11px] font-bold px-3 py-1 rounded text-neutral-400 hover:text-white transition-all">
+                        Assemblr Edu (AR/VR)
+                    </button>
+                </div>
+            </div>
+
+            <!-- VIEWPORT UTAMA VISUAL -->
+            <div class="relative flex-grow bg-radial-gradient from-neutral-950 to-black overflow-hidden flex items-center justify-center">
+                
+                <!-- CONTAINER 1: THREE.JS 3D VOLCANO SIMULATOR -->
+                <div id="threejs-container" class="absolute inset-0 w-full h-full flex flex-col justify-between">
+                    <!-- Petunjuk Mouse -->
+                    <div class="absolute top-3 left-3 bg-black/60 backdrop-blur-md border border-neutral-800 rounded-lg p-2 z-10 text-[10px] text-neutral-300 space-y-1 pointer-events-none">
+                        <p class="font-bold flex items-center gap-1 text-orange-400">
+                            <i class="fa-solid fa-arrows-to-eye"></i> Kontrol Kamera 3D:
+                        </p>
+                        <ul class="list-none space-y-0.5">
+                            <li><i class="fa-solid fa-mouse"></i> Klik Kiri + Geser : Putar Sudut Pandang</li>
+                            <li><i class="fa-solid fa-circle-notch"></i> Scroll Mouse : Zoom In/Out</li>
+                            <li><i class="fa-solid fa-hand"></i> Klik Kanan + Geser : Geser Posisi</li>
+                        </ul>
+                    </div>
+
+                    <!-- Info Tingkat Bahaya saat ini -->
+                    <div class="absolute top-3 right-3 bg-black/80 backdrop-blur-md border border-red-900/40 rounded-lg p-2 px-3 z-10 text-[10px] text-center" id="danger-level-card">
+                        <p class="text-[9px] text-neutral-400 uppercase tracking-widest font-mono">Tingkat Tekanan</p>
+                        <p class="text-xs font-bold text-green-400 mt-0.5" id="danger-level-text">NORMAL</p>
+                    </div>
+
+                    <!-- Canvas 3D ditaruh di sini -->
+                    <div id="volcano-canvas" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+
+                    <!-- PANEL KONTROL PARAMETER SIMULATOR (Floating di bagian bawah) -->
+                    <div class="absolute bottom-4 inset-x-4 bg-black/70 backdrop-blur-md border border-neutral-800 rounded-xl p-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-center z-10">
+                        <!-- Kontrol Tombol Erupsi -->
+                        <div class="md:col-span-4 flex flex-col gap-2">
+                            <button id="erupt-btn" onclick="triggerEruption()" class="w-full bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-500 hover:to-red-500 text-white font-bold text-xs py-2.5 px-4 rounded-lg shadow-lg shadow-red-600/10 transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-fire text-sm animate-bounce"></i>
+                                <span>ERUPSIKAN GUNUNG!</span>
+                            </button>
+                            <button id="crosssection-btn" onclick="toggleCrossSection()" class="w-full bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-200 font-bold text-xs py-1.5 px-3 rounded-md transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-scissors"></i>
+                                <span>Potongan Melintang</span>
+                            </button>
+                        </div>
+
+                        <!-- Sliders Parameter Vulkanik -->
+                        <div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <!-- Slider Tekanan Magma -->
+                            <div class="bg-neutral-950/60 p-2 rounded-lg border border-neutral-800/60">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-[11px] text-neutral-300 font-medium">Tekanan Magma</span>
+                                    <span class="text-[10px] font-bold text-orange-400" id="val-magma">Rendah</span>
+                                </div>
+                                <input type="range" id="slider-magma" min="1" max="4" value="1" oninput="updateMagmaPressure(this.value)" class="w-full accent-orange-500 h-1.5 bg-neutral-800 rounded-lg cursor-pointer">
+                            </div>
+
+                            <!-- Slider Viskositas Lava -->
+                            <div class="bg-neutral-950/60 p-2 rounded-lg border border-neutral-800/60">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-[11px] text-neutral-300 font-medium">Kekentalan Lava</span>
+                                    <span class="text-[10px] font-bold text-amber-400" id="val-viscosity">Cair (Basaltik)</span>
+                                </div>
+                                <input type="range" id="slider-viscosity" min="1" max="3" value="1" oninput="updateViscosity(this.value)" class="w-full accent-amber-500 h-1.5 bg-neutral-800 rounded-lg cursor-pointer">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONTAINER 2: EMBED ASSEMBLR EDU CONTAINER (KOSONG DAN DAPAT DIISI USER) -->
+                <div id="assemblr-container" class="absolute inset-0 w-full h-full flex flex-col justify-between hidden p-6 bg-neutral-950">
+                    
+                    <!-- Form Pengaturan Embed Iframe -->
+                    <div class="bg-neutral-900 border border-neutral-800 rounded-xl p-4 max-w-md mx-auto my-auto space-y-4">
+                        <div class="text-center space-y-2">
+                            <div class="w-12 h-12 bg-amber-500/10 border border-amber-500/20 rounded-full flex items-center justify-center mx-auto text-amber-500 text-xl">
+                                <i class="fa-solid fa-cube animate-spin-slow"></i>
+                            </div>
+                            <h3 class="heading-font text-sm font-bold text-neutral-200">Integrasi Assemblr Edu (AR / 3D)</h3>
+                            <p class="text-xs text-neutral-400 leading-relaxed">
+                                Anda dapat mengintegrasikan link atau kode embed kustom dari platform <strong>Assemblr Edu</strong> untuk menampilkan modul AR gunung berapi interaktif lainnya.
+                            </p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div>
+                                <label class="block text-[10px] text-neutral-400 font-bold uppercase mb-1">Masukkan Link Embed / URL Assemblr Edu</label>
+                                <input type="text" id="assemblr-url" placeholder="https://edu.assemblrworld.com/web-player/..." class="w-full bg-neutral-950 border border-neutral-800 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-500" />
+                            </div>
+                            <button onclick="loadAssemblrIframe()" class="w-full bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs py-2 px-4 rounded-lg transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-link"></i> Muat Model Assemblr Edu
+                            </button>
+                        </div>
+
+                        <!-- Petunjuk Default Link -->
+                        <div class="text-[10px] text-neutral-400 text-center border-t border-neutral-800 pt-3">
+                            <span class="block">Gunakan link kustom Anda, atau</span>
+                            <button onclick="loadDefaultAssemblr()" class="text-amber-500 hover:underline font-bold mt-1">Gunakan Link Mockup Default (Preview)</button>
+                        </div>
+                    </div>
+
+                    <!-- IFRAME VIEWER CONTAINER (Tersembunyi sampai URL dimuat) -->
+                    <div id="assemblr-iframe-wrap" class="hidden absolute inset-0 w-full h-full bg-black">
+                        <!-- Tombol Keluar Iframe kembali ke pengaturan -->
+                        <button onclick="resetAssemblrIframe()" class="absolute top-3 right-3 bg-red-600 hover:bg-red-500 text-white p-2 rounded-full z-20 shadow-lg text-xs" title="Tutup Iframe">
+                            <i class="fa-solid fa-times-circle"></i> Tutup
+                        </button>
+                        <iframe id="assemblr-iframe" class="w-full h-full border-0" allowfullscreen webkitallowfullscreen mozallowfullscreen></iframe>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER / NAVIGASI SELESAI -->
+    <footer class="bg-black/80 border-t border-neutral-900 py-3 px-4 text-center text-xs text-neutral-500">
+        <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <p>&copy; 2026 Media Pembelajaran Geografi Kelas XI SMA. Dikembangkan untuk SMAN RAGUNAN.</p>
+            <p class="flex items-center gap-1">Penyusun: <strong class="text-neutral-300">Yuliana Andriani, S.Pd</strong> <i class="fa-solid fa-heart text-red-600"></i></p>
+        </div>
+    </footer>
+
+    <!-- KODE LOGIKA JAVASCRIPT & THREE.JS -->
+    <script>
+        // ================= TAB MANAGEMENT =================
+        function switchTab(tabId) {
+            // Sembunyikan semua tab content
+            document.getElementById('content-tujuan').classList.add('hidden');
+            document.getElementById('content-materi').classList.add('hidden');
+            document.getElementById('content-evaluasi').classList.add('hidden');
+
+            // Nonaktifkan semua style tombol tab
+            ['tab-tujuan', 'tab-materi', 'tab-evaluasi'].forEach(id => {
+                const btn = document.getElementById(id);
+                btn.classList.remove('border-orange-500', 'bg-orange-950/20', 'text-orange-500');
+                btn.classList.add('border-transparent', 'text-neutral-400');
+            });
+
+            // Tampilkan tab yang dipilih & aktifkan tombolnya
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.remove('border-transparent', 'text-neutral-400');
+            activeBtn.classList.add('border-orange-500', 'bg-orange-950/20', 'text-orange-500');
+        }
+
+        function switchMateri(index) {
+            // Sembunyikan semua isi sub-materi
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`materi-content-${i}`).classList.add('hidden');
+                const btn = document.getElementById(`materi-btn-${i}`);
+                btn.classList.remove('bg-orange-600', 'text-white');
+                btn.classList.add('bg-neutral-900', 'text-neutral-400');
+            }
+            // Tampilkan sub-materi aktif
+            document.getElementById(`materi-content-${index}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`materi-btn-${index}`);
+            activeBtn.classList.add('bg-orange-600', 'text-white');
+        }
+
+        function switchVisual(type) {
+            const btnThree = document.getElementById('btn-three');
+            const btnAssemblr = document.getElementById('btn-assemblr');
+            const viewThree = document.getElementById('threejs-container');
+            const viewAssemblr = document.getElementById('assemblr-container');
+
+            if (type === 'three') {
+                btnThree.className = "text-[11px] font-bold px-3 py-1 rounded bg-orange-600 text-white transition-all";
+                btnAssemblr.className = "text-[11px] font-bold px-3 py-1 rounded text-neutral-400 hover:text-white transition-all";
+                viewThree.classList.remove('hidden');
+                viewAssemblr.classList.add('hidden');
+                // Trigger window resize event so Three.js canvas refits
+                window.dispatchEvent(new Event('resize'));
+            } else {
+                btnThree.className = "text-[11px] font-bold px-3 py-1 rounded text-neutral-400 hover:text-white transition-all";
+                btnAssemblr.className = "text-[11px] font-bold px-3 py-1 rounded bg-amber-600 text-white transition-all";
+                viewThree.classList.add('hidden');
+                viewAssemblr.classList.remove('hidden');
+            }
+        }
+
+
+        // ================= DATABASES EVALUASI (10 SOAL) =================
+        const quizQuestions = [
+            {
+                question: "1. Apa faktor utama yang menyebabkan terbentuknya busur gunung berapi (Ring of Fire) di wilayah Indonesia?",
+                options: [
+                    "A. Adanya perluasan lempeng benua yang memecah daratan utama Asia",
+                    "B. Subduksi lempeng samudra Indo-Australia ke bawah lempeng benua Eurasia",
+                    "C. Erupsi freatik purba raksasa di samudera Hindia",
+                    "D. Pergeseran sesar mendatar San Andreas secara terus menerus",
+                    "E. Pengangkatan dasar laut yang mendadak akibat gempa dangkal"
+                ],
+                answer: 1, // B
+                rationale: "Pertemuan lempeng konvergen di mana lempeng samudra Indo-Australia menubruk dan menyusup di bawah lempeng Eurasia adalah penyebab utama terbentuknya busur magma di Indonesia."
+            },
+            {
+                question: "2. Gunung api yang berbentuk kerucut berlapis karena tumpukan lava berselingan dengan piroklastik hasil letusan berulang-ulang disebut...",
+                options: [
+                    "A. Gunung Api Maar",
+                    "B. Gunung Api Perisai",
+                    "C. Gunung Api Strato",
+                    "D. Gunung Api Cinder Cone",
+                    "E. Kubah Lava"
+                ],
+                answer: 2, // C
+                rationale: "Gunung api Strato (atau komposit) tersusun atas lapisan lava yang membeku secara bergantian dengan material piroklastika yang mengeras."
+            },
+            {
+                question: "3. Karakteristik letusan tipe eksplosif dahsyat sangat dipengaruhi oleh keadaan magma, yaitu...",
+                options: [
+                    "A. Viskositas rendah dan kandungan gas minim",
+                    "B. Viskositas tinggi dan kandungan gas yang melimpah",
+                    "C. Kandungan besi yang sangat melimpah dalam silika",
+                    "D. Magma basaltik yang bersuhu sangat panas",
+                    "E. Magma tidak memiliki kandungan gas sama sekali"
+                ],
+                answer: 1, // B
+                rationale: "Magma yang sangat kental (viskositas tinggi) menyumbat pelepasan gas, mengakibatkan tekanan gas terakumulasi ekstrem hingga meletup menjadi letusan eksplosif."
+            },
+            {
+                question: "4. Parameter berskala global untuk mendefinisikan tingkat kedahsyatan erupsi gunung api berdasarkan tinggi abu dan volume awan adalah...",
+                options: [
+                    "A. Skala Richter",
+                    "B. Modified Mercalli Intensity (MMI)",
+                    "C. Volcanic Explosivity Index (VEI)",
+                    "D. Skala Fujita",
+                    "E. Volcanic Saffir-Simpson"
+                ],
+                answer: 2, // C
+                rationale: "VEI (Volcanic Explosivity Index) mengukur indeks kedahsyatan vulkanik dari skala 0 (efusif murni) hingga skala 8 (megaletusan supervolcano)."
+            },
+            {
+                question: "5. Aliran suspensi padat bersuhu ekstrem (hingga 800°C) berisi gas, batuan, dan abu yang meluncur cepat menuruni lereng gunung api saat letusan disebut...",
+                options: [
+                    "A. Lahar dingin",
+                    "B. Awan panas (Piroklastik)",
+                    "C. Solfatara",
+                    "D. Geyser uap panas",
+                    "E. Aliran batuan basal"
+                ],
+                answer: 1, // B
+                rationale: "Awan panas aliran piroklastik (atau akrab disebut wedhus gembel) adalah salah satu ancaman paling mematikan dari letusan gunung api."
+            },
+            {
+                question: "6. Jika stasiun pemantauan mencatat peningkatan aktivitas kegempaan yang sangat ekstrem, perubahan visual kawah nyata, dan letusan utama berpotensi terjadi dalam waktu 24 jam, status gunung tersebut diubah menjadi...",
+                options: [
+                    "A. Normal (Level I)",
+                    "B. Waspada (Level II)",
+                    "C. Siaga (Level III)",
+                    "D. Awas (Level IV)",
+                    "E. Darurat Bencana"
+                ],
+                answer: 3, // D
+                rationale: "Status 'AWAS' (Level IV) menandakan letusan utama akan segera/sedang terjadi, sehingga kawasan rawan wajib segera dikosongkan tanpa penundaan."
+            },
+            {
+                question: "7. Apa perbedaan yang paling mendasar antara istilah magma dengan lava?",
+                options: [
+                    "A. Magma berbentuk padat, lava berbentuk cairan kental",
+                    "B. Magma berada di bawah kerak bumi, lava adalah magma yang telah keluar ke permukaan bumi",
+                    "C. Lava memiliki suhu yang jauh lebih panas daripada magma murni",
+                    "D. Magma hanya terbentuk di samudra, lava terbentuk di darat",
+                    "E. Magma tidak berbahaya, lava sangat membahayakan"
+                ],
+                answer: 1, // B
+                rationale: "Secara terminologi vulkanologi, batuan cair pijar di bawah tanah dinamakan magma, dan berganti nama menjadi lava begitu mengalir di permukaan bumi."
+            },
+            {
+                question: "8. Emisi gas beracun berupa gas Karbon Dioksida (CO2) dalam konsentrasi tinggi yang sering muncul di lembah kawah aktif tanpa warna dan bau dinamakan...",
+                options: [
+                    "A. Solfatara",
+                    "B. Fumarol",
+                    "C. Mofet",
+                    "D. Geyser",
+                    "E. Lapili"
+                ],
+                answer: 2, // C
+                rationale: "Mofet adalah gas gunung api yang berbahaya karena mengeluarkan gas CO2 dalam konsentrasi pekat yang tidak berwarna dan tidak berbau."
+            },
+            {
+                question: "9. Pembentukan depresi cekungan raksasa kawah vulkanik yang dinamakan Kaldera umumnya disebabkan oleh...",
+                options: [
+                    "A. Tabrakan meteor raksasa di puncak gunung berapi",
+                    "B. Erosi erosi air permukaan dalam jutaan tahun",
+                    "C. Runtuhnya struktur puncak gunung api ke dalam dapur magma yang kosong usai erupsi dahsyat",
+                    "D. Tekanan magma dari dasar yang tidak mampu menembus batuan",
+                    "E. Pembekuan lava yang terlalu lambat"
+                ],
+                answer: 2, // C
+                rationale: "Kaldera terbentuk saat kubah gunung runtuh ke dalam karena kekosongan volume dapur magma yang habis dimuntahkan saat letusan katastrofik."
+            },
+            {
+                question: "10. Langkah aksi mitigasi struktural yang dinilai paling efektif dilakukan SEBELUM ancaman bencana erupsi terjadi adalah...",
+                options: [
+                    "A. Memetakan peta Kawasan Rawan Bencana (KRB) serta melatih jalur evakuasi",
+                    "B. Membangun tanggul penahan lava secara langsung di mulut kawah",
+                    "C. Membersihkan timbunan debu vulkanik di genting rumah saat letusan",
+                    "D. Menyelidiki kandungan belerang aktif di kawah tanpa masker pelindung",
+                    "E. Menolak meninggalkan tempat tinggal sebelum melihat aliran lahar masuk"
+                ],
+                answer: 0, // A
+                rationale: "Pemetaan KRB dan latihan evakuasi mandiri sebelum terjadinya bencana adalah mitigasi non-struktural yang paling efektif menurunkan fatalitas bencana."
+            }
+        ];
+
+        let studentName = "";
+        let currentQuestionIdx = 0;
+        let selectedAnswers = Array(10).fill(null); // Menyimpan jawaban siswa
+
+        function startQuiz() {
+            const nameInput = document.getElementById('student-name').value.trim();
+            if (nameInput === "") {
+                alert("Harap masukkan nama lengkap Anda terlebih dahulu!");
+                return;
+            }
+            studentName = nameInput;
+            document.getElementById('display-name').textContent = studentName;
+            document.getElementById('evaluasi-start').classList.add('hidden');
+            document.getElementById('evaluasi-quiz').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = quizQuestions[currentQuestionIdx];
+            document.getElementById('quiz-progress').textContent = `Soal ${currentQuestionIdx + 1} / 10`;
+            document.getElementById('quiz-progress-bar').style.width = `${(currentQuestionIdx + 1) * 10}%`;
+            document.getElementById('quiz-question').textContent = q.question;
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const isSelected = selectedAnswers[currentQuestionIdx] === idx;
+                const button = document.createElement('button');
+                button.className = `w-full text-left text-xs p-3.5 rounded-lg border transition-all duration-200 flex items-center justify-between ${
+                    isSelected 
+                    ? 'bg-orange-950/40 border-orange-500 text-orange-400 font-semibold shadow-inner shadow-orange-500/10' 
+                    : 'bg-neutral-900/60 border-neutral-800 text-neutral-300 hover:bg-neutral-800 hover:border-neutral-700'
+                }`;
+                button.onclick = () => selectOption(idx);
+                
+                // Content of button
+                button.innerHTML = `
+                    <span>${opt}</span>
+                    ${isSelected ? '<i class="fa-solid fa-circle-check text-orange-500"></i>' : '<i class="fa-regular fa-circle text-neutral-600"></i>'}
+                `;
+                optionsContainer.appendChild(button);
+            });
+
+            // Handle Nav Button visibility
+            document.getElementById('quiz-btn-prev').disabled = currentQuestionIdx === 0;
+            document.getElementById('quiz-btn-prev').className = currentQuestionIdx === 0 
+                ? 'text-xs px-3.5 py-2 bg-neutral-950 border border-neutral-900 rounded-lg text-neutral-600 font-bold cursor-not-allowed'
+                : 'text-xs px-3.5 py-2 bg-neutral-900 border border-neutral-800 rounded-lg hover:bg-neutral-800 text-neutral-300 font-bold transition-all flex items-center gap-1';
+
+            if (currentQuestionIdx === 9) {
+                document.getElementById('quiz-btn-next').innerHTML = 'Selesai & Kirim <i class="fa-solid fa-paper-plane"></i>';
+                document.getElementById('quiz-btn-next').className = 'text-xs px-3.5 py-2 bg-green-600 hover:bg-green-500 rounded-lg text-white font-bold transition-all flex items-center gap-1';
+            } else {
+                document.getElementById('quiz-btn-next').innerHTML = 'Selanjutnya <i class="fa-solid fa-chevron-right"></i>';
+                document.getElementById('quiz-btn-next').className = 'text-xs px-3.5 py-2 bg-orange-600 hover:bg-orange-500 rounded-lg text-white font-bold transition-all flex items-center gap-1';
+            }
+        }
+
+        function selectOption(optIdx) {
+            selectedAnswers[currentQuestionIdx] = optIdx;
+            renderQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIdx > 0) {
+                currentQuestionIdx--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (selectedAnswers[currentQuestionIdx] === null) {
+                alert("Silakan pilih salah satu opsi jawaban sebelum melanjutkan!");
+                return;
+            }
+
+            if (currentQuestionIdx < 9) {
+                currentQuestionIdx++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            let correctCount = 0;
+            selectedAnswers.forEach((ans, idx) => {
+                if (ans === quizQuestions[idx].answer) {
+                    correctCount++;
+                }
+            });
+
+            const score = correctCount * 10;
+            document.getElementById('evaluasi-quiz').classList.add('hidden');
+            document.getElementById('evaluasi-result').classList.remove('hidden');
+
+            // Render Hasil
+            document.getElementById('result-score').textContent = `${score} / 100`;
+            document.getElementById('result-correct').textContent = correctCount;
+            document.getElementById('result-wrong').textContent = 10 - correctCount;
+
+            const badgeBorder = document.getElementById('result-badge-border');
+            const resultIcon = document.getElementById('result-icon');
+            const resultSummary = document.getElementById('result-summary');
+            const certBox = document.getElementById('certificate-box');
+
+            if (score >= 70) {
+                badgeBorder.className = "w-20 h-20 rounded-full mx-auto flex items-center justify-center border-4 border-green-500 bg-green-500/10";
+                resultIcon.className = "fa-solid fa-trophy text-green-500";
+                document.getElementById('result-title').textContent = "Selamat, Anda Lulus!";
+                resultSummary.textContent = "Kinerja luar biasa! Anda memahami seluruh materi dasar mitigasi dan vulkanologi dengan sangat baik.";
+                
+                // Show Certificate
+                certBox.classList.remove('hidden');
+                document.getElementById('cert-student-name').textContent = studentName.toUpperCase();
+            } else {
+                badgeBorder.className = "w-20 h-20 rounded-full mx-auto flex items-center justify-center border-4 border-yellow-500 bg-yellow-500/10";
+                resultIcon.className = "fa-solid fa-book-open-reader text-yellow-500";
+                document.getElementById('result-title').textContent = "Coba Lagi & Tingkatkan!";
+                resultSummary.textContent = "Anda belum mencapai batas kelulusan minimal (70). Pelajari kembali bab Klasifikasi dan Tipe Erupsi, lalu coba lagi!";
+                certBox.classList.add('hidden');
+            }
+        }
+
+        function restartQuiz() {
+            currentQuestionIdx = 0;
+            selectedAnswers = Array(10).fill(null);
+            document.getElementById('evaluasi-result').classList.add('hidden');
+            document.getElementById('evaluasi-start').classList.remove('hidden');
+            document.getElementById('student-name').value = "";
+        }
+
+
+        // ================= INTEGRASI ASSEMBLR EDU (IFRAME) =================
+        function loadAssemblrIframe() {
+            const urlInput = document.getElementById('assemblr-url').value.trim();
+            if (urlInput === "") {
+                alert("Harap isi URL Assemblr Edu valid!");
+                return;
+            }
+            displayIframe(urlInput);
+        }
+
+        function loadDefaultAssemblr() {
+            // URL mock visualisasi gunung berapi atau preview model interaktif Assemblr Edu
+            const defaultUrl = "https://assemblrworld.com/project/assemblr-vulkanik-demo-preview"; 
+            displayIframe(defaultUrl);
+        }
+
+        function displayIframe(url) {
+            const iframe = document.getElementById('assemblr-iframe');
+            const wrap = document.getElementById('assemblr-iframe-wrap');
+            iframe.src = url;
+            wrap.classList.remove('hidden');
+        }
+
+        function resetAssemblrIframe() {
+            const iframe = document.getElementById('assemblr-iframe');
+            const wrap = document.getElementById('assemblr-iframe-wrap');
+            iframe.src = "";
+            wrap.classList.add('hidden');
+        }
+
+
+        // ================= THREE.JS 3D INTERACTIVE SIMULATOR =================
+        let scene, camera, renderer, controls;
+        let volcanoCone, volcanoInside, magmaChamber, magmaConduit, lavaFlows = [];
+        let smokeParticles, eruptionParticles;
+        let isErupting = false;
+        let isCrossSection = false;
+        let magmaPressure = 1; // 1 to 4
+        let viscosity = 1;     // 1: basaltic, 2: andesitic, 3: dacitic/viscous
+
+        function init3DVolcano() {
+            const container = document.getElementById('volcano-canvas');
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+
+            // 1. Scene
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x06070a);
+            scene.fog = new THREE.FogExp2(0x06070a, 0.05);
+
+            // 2. Camera
+            camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+            camera.position.set(0, 5, 12);
+
+            // 3. Renderer
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(window.devicePixelRatio);
+            renderer.shadowMap.enabled = true;
+            container.appendChild(renderer.domElement);
+
+            // 4. OrbitControls
+            controls = new THREE.OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.05;
+            controls.maxPolarAngle = Math.PI / 2 - 0.05; // Supaya tidak menembus lantai tanah
+            controls.minDistance = 3;
+            controls.maxDistance = 20;
+
+            // 5. Lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.2);
+            scene.add(ambientLight);
+
+            const sunLight = new THREE.DirectionalLight(0xfff8ee, 0.8);
+            sunLight.position.set(5, 10, 5);
+            scene.add(sunLight);
+
+            // Red glow light inside crater
+            const craterGlow = new THREE.PointLight(0xff3300, 2, 8);
+            craterGlow.position.set(0, 2.5, 0);
+            scene.add(craterGlow);
+
+            // 6. Volcanic Ground (Lantai Tanah)
+            const groundGeo = new THREE.PlaneGeometry(30, 30);
+            const groundMat = new THREE.MeshStandardMaterial({ 
+                color: 0x141419, 
+                roughness: 0.9, 
+                metalness: 0.1 
+            });
+            const ground = new THREE.Mesh(groundGeo, groundMat);
+            ground.rotation.x = -Math.PI / 2;
+            ground.position.y = -2;
+            scene.add(ground);
+
+            // 7. BUILD VOLCANO MODEL
+            buildVolcano();
+
+            // 8. PARTICLE SYSTEMS
+            createSmokeSystem();
+            createEruptionSystem();
+
+            // 9. Resize Event
+            window.addEventListener('resize', onWindowResize);
+
+            // 10. Start Animation Loop
+            animate();
+        }
+
+        function buildVolcano() {
+            // Delete existing mesh if rebuild
+            if (volcanoCone) scene.remove(volcanoCone);
+            if (volcanoInside) scene.remove(volcanoInside);
+            if (magmaChamber) scene.remove(magmaChamber);
+            if (magmaConduit) scene.remove(magmaConduit);
+
+            // A. Outer Shell (Badan Gunung Berapi)
+            // CylinderGeometry with open top to represent crater
+            const outerGeo = new THREE.CylinderGeometry(0.6, 4.5, 4.2, 32, 10, true);
+            
+            // Displace vertices to make the mountain look organic
+            const posAttr = outerGeo.attributes.position;
+            for (let i = 0; i < posAttr.count; i++) {
+                const x = posAttr.getX(i);
+                const z = posAttr.getZ(i);
+                const y = posAttr.getY(i);
+                
+                // Add noise based on angle and height, except for top and bottom circles to keep them neat
+                if (y > -2 && y < 2.1) {
+                    const angle = Math.atan2(z, x);
+                    const noise = Math.sin(angle * 7) * 0.15 + Math.cos(y * 4) * 0.12;
+                    posAttr.setX(i, x + Math.cos(angle) * noise);
+                    posAttr.setZ(i, z + Math.sin(angle) * noise);
+                }
+            }
+            outerGeo.computeVertexNormals();
+
+            const outerMat = new THREE.MeshStandardMaterial({ 
+                color: 0x22242b, 
+                roughness: 0.85, 
+                metalness: 0.15,
+                flatShading: true,
+                side: THREE.DoubleSide
+            });
+            volcanoCone = new THREE.Mesh(outerGeo, outerMat);
+            volcanoCone.position.y = 0.1;
+            scene.add(volcanoCone);
+
+            // B. Internal Magma Conduit (Saluran Magma Tengah) & Dapur Magma (Chamber)
+            const conduitGeo = new THREE.CylinderGeometry(0.18, 0.4, 4.2, 16);
+            const glowingRedMat = new THREE.MeshBasicMaterial({ color: 0xff3300 });
+            magmaConduit = new THREE.Mesh(conduitGeo, glowingRedMat);
+            magmaConduit.position.set(0, 0.1, 0);
+            scene.add(magmaConduit);
+
+            const chamberGeo = new THREE.SphereGeometry(0.9, 16, 16);
+            const magmaChamberMat = new THREE.MeshBasicMaterial({ color: 0xff1100 });
+            magmaChamber = new THREE.Mesh(chamberGeo, magmaChamberMat);
+            magmaChamber.position.set(0, -1.5, 0);
+            scene.add(magmaChamber);
+
+            // C. Lava flows down the side (Aliran Lava)
+            createLavaFlows();
+
+            // Set Initial Section state
+            applyCrossSectionState();
+        }
+
+        function createLavaFlows() {
+            // Remove old lava flows
+            lavaFlows.forEach(lf => scene.remove(lf));
+            lavaFlows = [];
+
+            // Generate 3 flowing streams
+            const numStreams = 3;
+            for (let i = 0; i < numStreams; i++) {
+                const points = [];
+                const angle = (i * (Math.PI * 2 / numStreams)) + 0.3;
+                const radiusTop = 0.55;
+                const radiusBottom = 4.3;
+                
+                // Curve flow down the slope
+                points.push(new THREE.Vector3(Math.cos(angle) * radiusTop, 2.1, Math.sin(angle) * radiusTop));
+                points.push(new THREE.Vector3(Math.cos(angle + 0.1) * (radiusTop + 1.2), 1.0, Math.sin(angle + 0.1) * (radiusTop + 1.2)));
+                points.push(new THREE.Vector3(Math.cos(angle - 0.1) * (radiusTop + 2.5), -0.5, Math.sin(angle - 0.1) * (radiusTop + 2.5)));
+                points.push(new THREE.Vector3(Math.cos(angle) * radiusBottom, -1.9, Math.sin(angle) * radiusBottom));
+
+                const curve = new THREE.CatmullRomCurve3(points);
+                const lavaGeo = new THREE.TubeGeometry(curve, 20, 0.08, 6, false);
+                const lavaMat = new THREE.MeshBasicMaterial({ color: 0xff5500 });
+                const lavaMesh = new THREE.Mesh(lavaGeo, lavaMat);
+                
+                scene.add(lavaMesh);
+                lavaFlows.push(lavaMesh);
+            }
+        }
+
+        function toggleCrossSection() {
+            isCrossSection = !isCrossSection;
+            
+            const btn = document.getElementById('crosssection-btn');
+            if (isCrossSection) {
+                btn.className = "w-full bg-orange-700 hover:bg-orange-600 text-white border border-transparent font-bold text-xs py-1.5 px-3 rounded-md transition-all flex items-center justify-center gap-2 shadow-inner shadow-black/20";
+            } else {
+                btn.className = "w-full bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-neutral-200 font-bold text-xs py-1.5 px-3 rounded-md transition-all flex items-center justify-center gap-2";
+            }
+
+            applyCrossSectionState();
+        }
+
+        function applyCrossSectionState() {
+            if (isCrossSection) {
+                // Sliced view - make half transparent or modify opacity
+                volcanoCone.material.transparent = true;
+                volcanoCone.material.opacity = 0.22;
+                volcanoCone.material.wireframe = true;
+
+                magmaConduit.visible = true;
+                magmaChamber.visible = true;
+            } else {
+                // Normal view
+                volcanoCone.material.transparent = false;
+                volcanoCone.material.opacity = 1.0;
+                volcanoCone.material.wireframe = false;
+
+                // Hide conduits slightly inside so they don't clip
+                magmaConduit.visible = false;
+                magmaChamber.visible = false;
+            }
+        }
+
+        // --- Smoke Particle System (Awan Asap Standar) ---
+        function createSmokeSystem() {
+            const smokeCount = 40;
+            const smokeGeo = new THREE.BufferGeometry();
+            const positions = [];
+            const velocities = [];
+            const sizes = [];
+
+            for (let i = 0; i < smokeCount; i++) {
+                // Start inside crater
+                positions.push((Math.random() - 0.5) * 0.4, 2.2 + Math.random() * 0.5, (Math.random() - 0.5) * 0.4);
+                velocities.push((Math.random() - 0.5) * 0.01, 0.01 + Math.random() * 0.015, (Math.random() - 0.5) * 0.01);
+                sizes.push(0.3 + Math.random() * 0.4);
+            }
+
+            smokeGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+            
+            // Build simple soft gray particle mesh
+            const smokeMat = new THREE.PointsMaterial({
+                color: 0x555555,
+                size: 0.35,
+                transparent: true,
+                opacity: 0.6,
+                blending: THREE.NormalBlending
+            });
+
+            smokeParticles = new THREE.Points(smokeGeo, smokeMat);
+            smokeParticles.userData = { velocities, sizes, positions };
+            scene.add(smokeParticles);
+        }
+
+        // --- Eruption Particle System (Piroklastik Pijar) ---
+        function createEruptionSystem() {
+            const partCount = 150;
+            const partGeo = new THREE.BufferGeometry();
+            const positions = [];
+            const velocities = [];
+
+            for (let i = 0; i < partCount; i++) {
+                // Start in crater, inactive / below ground initially
+                positions.push(0, -10, 0);
+                velocities.push(0, 0, 0);
+            }
+
+            partGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+            const partMat = new THREE.PointsMaterial({
+                color: 0xff5500,
+                size: 0.18,
+                transparent: true,
+                opacity: 0.9,
+                blending: THREE.AdditiveBlending
+            });
+
+            eruptionParticles = new THREE.Points(partGeo, partMat);
+            eruptionParticles.userData = { velocities, positions, actives: Array(partCount).fill(false) };
+            scene.add(eruptionParticles);
+        }
+
+        function triggerEruption() {
+            if (isErupting) return; // Prevent spamming
+
+            isErupting = true;
+            const eruptBtn = document.getElementById('erupt-btn');
+            eruptBtn.disabled = true;
+            eruptBtn.className = "w-full bg-red-800 border border-transparent text-neutral-400 font-bold text-xs py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 cursor-not-allowed";
+            eruptBtn.querySelector('span').textContent = "SEDEPAN ERUPSI AKTIF...";
+
+            // Play Eruption Physics on Eruption System
+            const posAttr = eruptionParticles.geometry.attributes.position;
+            const data = eruptionParticles.userData;
+
+            // Define eruption height and intensity based on Magma Pressure
+            const baseVelocityY = 0.08 + (magmaPressure * 0.04);
+            const scatterX = 0.02 + (magmaPressure * 0.015);
+
+            for (let i = 0; i < posAttr.count; i++) {
+                // Reset positions to crater base
+                data.positions[i * 3] = (Math.random() - 0.5) * 0.3;
+                data.positions[i * 3 + 1] = 2.1;
+                data.positions[i * 3 + 2] = (Math.random() - 0.5) * 0.3;
+
+                // Fire upward with some variance
+                data.velocities[i * 3] = (Math.random() - 0.5) * scatterX;
+                data.velocities[i * 3 + 1] = baseVelocityY + (Math.random() * 0.05);
+                data.velocities[i * 3 + 2] = (Math.random() - 0.5) * scatterX;
+
+                data.actives[i] = true;
+            }
+
+            // End eruption after a delay based on magma pressure (viscosity alters cool down)
+            setTimeout(() => {
+                isErupting = false;
+                eruptBtn.disabled = false;
+                eruptBtn.className = "w-full bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-500 hover:to-red-500 text-white font-bold text-xs py-2.5 px-4 rounded-lg shadow-lg shadow-red-600/10 transition-all flex items-center justify-center gap-2";
+                eruptBtn.querySelector('span').textContent = "ERUPSIKAN GUNUNG!";
+            }, 3000 + (magmaPressure * 1000));
+        }
+
+        // --- Update Controls ---
+        function updateMagmaPressure(val) {
+            magmaPressure = parseInt(val);
+            const valText = document.getElementById('val-magma');
+            const alertCard = document.getElementById('danger-level-card');
+            const alertText = document.getElementById('danger-level-text');
+
+            if (magmaPressure === 1) {
+                valText.textContent = "Rendah";
+                alertText.textContent = "I - NORMAL";
+                alertText.className = "text-xs font-bold text-green-400 mt-0.5";
+                alertCard.className = "absolute top-3 right-3 bg-black/80 backdrop-blur-md border border-green-900/40 rounded-lg p-2 px-3 z-10 text-[10px] text-center";
+            } else if (magmaPressure === 2) {
+                valText.textContent = "Sedang";
+                alertText.textContent = "II - WASPADA";
+                alertText.className = "text-xs font-bold text-yellow-400 mt-0.5";
+                alertCard.className = "absolute top-3 right-3 bg-black/80 backdrop-blur-md border border-yellow-900/40 rounded-lg p-2 px-3 z-10 text-[10px] text-center";
+            } else if (magmaPressure === 3) {
+                valText.textContent = "Tinggi";
+                alertText.textContent = "III - SIAGA";
+                alertText.className = "text-xs font-bold text-orange-400 mt-0.5";
+                alertCard.className = "absolute top-3 right-3 bg-black/80 backdrop-blur-md border border-orange-900/40 rounded-lg p-2 px-3 z-10 text-[10px] text-center";
+            } else {
+                valText.textContent = "Sangat Ekstrem";
+                alertText.textContent = "IV - AWAS!";
+                alertText.className = "text-xs font-bold text-red-500 mt-0.5 animate-pulse";
+                alertCard.className = "absolute top-3 right-3 bg-black/80 backdrop-blur-md border border-red-900/60 rounded-lg p-2 px-3 z-10 text-[10px] text-center";
+            }
+
+            // Adjust Magma core scales visually to represent inflating chamber!
+            if (magmaChamber && magmaConduit) {
+                const scale = 0.8 + (magmaPressure * 0.25);
+                magmaChamber.scale.set(scale, scale, scale);
+                magmaConduit.scale.set(1 + (magmaPressure * 0.1), 1, 1 + (magmaPressure * 0.1));
+            }
+        }
+
+        function updateViscosity(val) {
+            viscosity = parseInt(val);
+            const valText = document.getElementById('val-viscosity');
+            
+            // Alter lava flow speed & colors based on composition
+            // Basaltic: Bright Yellow, fluent. Andesitic: Amber, slower. Dacitic: Deep Red, highly viscous.
+            if (viscosity === 1) {
+                valText.textContent = "Cair (Basaltik)";
+                lavaFlows.forEach(lf => lf.material.color.setHex(0xff5500));
+            } else if (viscosity === 2) {
+                valText.textContent = "Sedang (Andesitik)";
+                lavaFlows.forEach(lf => lf.material.color.setHex(0xffaa00));
+            } else {
+                valText.textContent = "Kental (Dasitik/Asam)";
+                lavaFlows.forEach(lf => lf.material.color.setHex(0xbb2200));
+            }
+        }
+
+        // --- Simulation Frame Resize ---
+        function onWindowResize() {
+            const container = document.getElementById('volcano-canvas');
+            if (!container) return;
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+            renderer.setSize(width, height);
+        }
+
+        // --- ANIMATION LOOP ---
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // 1. Controls Update
+            controls.update();
+
+            // 2. Slow rotation of the entire volcano for dynamic display (unless user is dragging)
+            if (volcanoCone && !controls.state == -1) {
+                volcanoCone.rotation.y += 0.0012;
+                magmaConduit.rotation.y += 0.0012;
+                lavaFlows.forEach(lf => lf.rotation.y += 0.0012);
+            }
+
+            // 3. Animate Standard Smoke (Rising Upwards)
+            if (smokeParticles) {
+                const posAttr = smokeParticles.geometry.attributes.position;
+                const data = smokeParticles.userData;
+
+                for (let i = 0; i < posAttr.count; i++) {
+                    posAttr.setY(i, posAttr.getY(i) + data.velocities[i * 3 + 1]);
+                    posAttr.setX(i, posAttr.getX(i) + data.velocities[i * 3]);
+                    posAttr.setZ(i, posAttr.getZ(i) + data.velocities[i * 3 + 2]);
+
+                    // Reset when particles rise too high
+                    if (posAttr.getY(i) > 5.5) {
+                        posAttr.setY(i, 2.1 + Math.random() * 0.3);
+                        posAttr.setX(i, (Math.random() - 0.5) * 0.3);
+                        posAttr.setZ(i, (Math.random() - 0.5) * 0.3);
+                    }
+                }
+                smokeParticles.geometry.attributes.position.needsUpdate = true;
+            }
+
+            // 4. Animate Eruption Particles (Physics Engine)
+            if (eruptionParticles && isErupting) {
+                const posAttr = eruptionParticles.geometry.attributes.position;
+                const data = eruptionParticles.userData;
+                const gravity = 0.003; // simulated gravity
+
+                for (let i = 0; i < posAttr.count; i++) {
+                    if (data.actives[i]) {
+                        // Apply velocities
+                        data.positions[i * 3] += data.velocities[i * 3];
+                        data.positions[i * 3 + 1] += data.velocities[i * 3 + 1];
+                        data.positions[i * 3 + 2] += data.velocities[i * 3 + 2];
+
+                        // Apply gravity pull to Y-axis velocity
+                        data.velocities[i * 3 + 1] -= gravity;
+
+                        // Apply to buffer attribute
+                        posAttr.setX(i, data.positions[i * 3]);
+                        posAttr.setY(i, data.positions[i * 3 + 1]);
+                        posAttr.setZ(i, data.positions[i * 3 + 2]);
+
+                        // Ground level crash / Out of boundaries
+                        if (data.positions[i * 3 + 1] < -1.9) {
+                            data.actives[i] = false;
+                            // reset to kawah / disappear
+                            posAttr.setY(i, -10);
+                        }
+                    }
+                }
+                eruptionParticles.geometry.attributes.position.needsUpdate = true;
+            }
+
+            // 5. Lava Glowing Pulse effect
+            if (lavaFlows.length > 0) {
+                const pulse = 0.8 + Math.sin(Date.now() * 0.004) * 0.2;
+                // Animate lava color properties to simulate active glowing flow
+                lavaFlows.forEach((lf, idx) => {
+                    // Flow position down slightly over time to simulate movement
+                    lf.position.y = -0.05 + Math.sin(Date.now() * 0.001 + idx) * 0.04;
+                });
+            }
+
+            // 6. Render
+            renderer.render(scene, camera);
+        }
+
+
+        // ================= KICKSTART SCRIPT ON LOAD =================
+        window.onload = function() {
+            // Jalankan inisialisasi simulation 3D Three.js pada load window
+            init3DVolcano();
+        }
+    </script>
+</body>
+</html>
